@@ -1,0 +1,67 @@
+# =====================================================================
+# Universidad Nacional Abierta y a Distancia (UNAD)
+# Curso: Fundamentos de Programación (Código: 213022)
+# Fase 5 - Evaluación Final POA
+# Problema 2: Gestión de Precios y Promociones en Menú de Restaurante
+# Enfoque: Programación Estructurada
+# =====================================================================
+
+# MÓDULO (Función) para calcular el precio final según la lógica de negocio
+def calcular_precio_final(categoria, precio_base, categoria_promocion, umbral):
+    """
+    Calcula el precio final aplicando un 15% de descuento si cumple las condiciones.
+    """
+    # Lógica de Negocio: Verificar categoría y si supera el umbral de precio
+    if categoria == categoria_promocion and precio_base > umbral:
+        descuento = precio_base * 0.15
+        return precio_base - descuento  # Aplica el 15% de descuento
+    
+    return precio_base  # Mantiene el precio base si no cumple
+
+
+# PROGRAMA PRINCIPAL (Estructura Principal)
+def main():
+    # 1. Matriz: Representada en Python como una lista de listas (6 productos mínimo)
+    # Estructura de cada fila: [Nombre del Producto, Categoría, Precio Base]
+    menu = [
+        ["Hamburguesa", "Comida", 25000.0],
+        ["Gaseosa", "Bebida", 5000.0],
+        ["Pizza Familiar", "Comida", 32000.0],
+        ["Helado", "Postre", 8000.0],
+        ["Perro Caliente", "Comida", 12000.0],
+        ["Malteada Especial", "Postre", 16000.0]
+    ]
+
+    # Variables de control para las condiciones del negocio
+    categoria_promocion = "Comida"
+    umbral_minimo = 15000.0
+
+    # Encabezado del reporte
+    print("=" * 66)
+    print("               GESTIÓN DE PRECIOS - MENÚ DEL RESTAURANTE        ")
+    print("=" * 66)
+    print(f"Promoción: 15% de desc. en '{categoria_promocion}' con precio mayor a ${umbral_minimo:,.0f}")
+    print("-" * 66)
+    
+    # Formato de cabecera de la tabla
+    print(f"{'Producto':<20} {'Categoría':<12} {'Precio Base':<15} {'Precio Final':<15}")
+    print("-" * 66)
+
+    # 2. Recorrer la matriz (Estructuras repetitivas y arreglos)
+    for producto in menu:
+        # CORRECCIÓN: Extraer correctamente cada columna usando sus índices
+        nombre = producto[0]
+        categoria = producto[1]
+        precio_base = producto[2]
+
+        # Llamado al módulo para ejecutar la lógica de negocio
+        precio_final = calcular_precio_final(categoria, precio_base, categoria_promocion, umbral_minimo)
+
+        # 4. Salida: Mostrar los resultados formateados
+        print(f"{nombre:<20} {categoria:<12} ${precio_base:<14,.0f} ${precio_final:<14,.0f}")
+
+    print("=" * 66)
+
+# Punto de entrada para ejecutar el programa estructurado
+if __name__ == "__main__":
+    main()
